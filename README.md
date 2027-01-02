@@ -7,6 +7,14 @@
 
 ---
 
+## Live Demo
+
+MusicBeat is available online through GitHub Pages:
+
+[Visit MusicBeat](https://victorperezgonzalez44-sketch.github.io/MusicBeat/)
+
+---
+
 ## ✨ Características
 
 * **Diseño visual:** Paleta oscura con acentos violetas y tipografía *Poppins*.

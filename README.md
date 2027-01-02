@@ -7,11 +7,11 @@
 
 ---
 
-## Live Demo
+## 🌐 Demostración en directo
 
-MusicBeat is available online through GitHub Pages:
+MusicBeat está disponible públicamente mediante GitHub Pages:
 
-[Visit MusicBeat](https://victorperezgonzalez44-sketch.github.io/MusicBeat/)
+[Visitar MusicBeat](https://victorperezgonzalez44-sketch.github.io/MusicBeat/)
 
 ---
 
@@ -52,7 +52,8 @@ MusicBeat is available online through GitHub Pages:
 │   ├── icons/
 │   └── images/
 ├── css/
-│   └── main.css
+│   ├── main.css
+│   └── main.css.map
 ├── js/
 │   └── main.js
 ├── scss/
@@ -122,21 +123,21 @@ MusicBeat is available online through GitHub Pages:
 
 ## 🎨 Sistema de diseño
 
-El sistema centraliza los valores visuales mediante mapas y variables Sass, manteniendo total fidelidad con los estilos definidos en Figma.
+El sistema centraliza los valores visuales mediante mapas y variables Sass, favoreciendo la fidelidad visual con los estilos definidos en Figma.
 
 ### Paleta de colores
 
-| Token | Código Hex | Muestra |
-| :--- | :--- | :---: |
-| **Primary** | `#B69ADD` | ![#B69ADD](https://placehold.co) |
-| **Accent** | `#E8C9FA` | ![#E8C9FA](https://placehold.co) |
-| **Background** | `#19161F` | ![#19161F](https://placehold.co) |
-| **Surface** | `#363044` | ![#363044](https://placehold.co) |
-| **Text Primary** | `#F6F0FC` | ![#F6F0FC](https://placehold.co) |
-| **Text Secondary** | `#B0A3C1` | ![#B0A3C1](https://placehold.co) |
-| **Success** | `#22C55E` | ![#22C55E](https://placehold.co) |
-| **Warning** | `#F59E0B` | ![#F59E0B](https://placehold.co) |
-| **Error** | `#EF4444` | ![#EF4444](https://placehold.co) |
+| Token | Código Hex |
+| :--- | :--- |
+| **Primary** | `#B69ADD` |
+| **Accent** | `#E8C9FA` |
+| **Background** | `#19161F` |
+| **Surface** | `#363044` |
+| **Text Primary** | `#F6F0FC` |
+| **Text Secondary** | `#B0A3C1` |
+| **Success** | `#22C55E` |
+| **Warning** | `#F59E0B` |
+| **Error** | `#EF4444` |
 
 ### Arquitectura CSS / Sass
 * Uso de `@use` para la importación modular de archivos.
@@ -172,7 +173,7 @@ La variante `Featured` se diseñó primero en Figma y se trasladó a Sass median
 
 Durante el traslado del prototipo a código se realizaron los siguientes ajustes para optimizar la experiencia real en navegador:
 * Refinamiento en la distribución del menú de navegación.
-* Ajuste del espaciado interior (*padding*) de las tarjetas.
+* Ajuste de la separación interna (*gap*) del contenido de las tarjetas, pasando de 8 px a 16 px para mantener la fidelidad con Figma.
 * Mejora de la jerarquía tipográfica en la sección *Contact*.
 * Personalización de los estilos de autocompletado (`:-webkit-autofill`) del navegador en los inputs del formulario.
 * Optimización de la distribución del *footer* y de la interacción del botón `Listen now`.

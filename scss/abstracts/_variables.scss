@@ -1,0 +1,119 @@
+@use "sass:map";
+
+// Colors
+$colors: (
+  primary: #b69add,
+  accent: #e8c9fa,
+  background: #19161f,
+  surface: #363044,
+  text-primary: #f6f0fc,
+  text-secondary: #b0a3c1,
+  success: #22c55e,
+  warning: #f59e0b,
+  error: #ef4444,
+);
+
+// Spacings
+$spacing: (
+  xs: 4px,
+  sm: 8px,
+  md: 16px,
+  lg: 24px,
+  xl: 32px,
+  "2xl": 48px,
+  "3xl": 64px,
+  "4xl": 96px,
+);
+
+// Border Radius
+$br: (
+  sm: 8px,
+  md: 12px,
+  lg: 16px,
+  xl: 24px,
+);
+
+// Shadows
+$shadows: (
+  sm: 0 4px 8px 0 rgba(0, 0, 0, 0.25),
+  md: 0 8px 16px 0 rgba(0, 0, 0, 0.4),
+  glow: 0 0 16px 2px map.get($colors, primary),
+);
+
+// Typography
+$font-family: "Poppins", sans-serif;
+
+$typography: (
+  h1: (
+    size: 56px,
+    line-height: 64px,
+    weight: 700,
+  ),
+  h2: (
+    size: 36px,
+    weight: 600,
+    line-height: 44px,
+  ),
+  h3: (
+    size: 24px,
+    weight: 600,
+    line-height: 32px,
+  ),
+  body: (
+    size: 16px,
+    weight: 400,
+    line-height: 24px,
+  ),
+  small: (
+    size: 12px,
+    weight: 400,
+    line-height: 18px,
+  ),
+  button: (
+    size: 16px,
+    weight: 600,
+    line-height: 24px,
+  ),
+);
+
+// Layout dimensions
+$desktop-width: 1440px;
+$mobile-width: 390px;
+
+$container-width: 1200px;
+
+$desktop-padding: 120px;
+$tablet-padding: 32px;
+$mobile-padding: 16px;
+
+// Header
+$header-height: 96px;
+$header-mobile-height: 80px;
+
+// Hero
+$hero-height: 640px;
+$hero-image-width: 588px;
+$hero-image-height: 512px;
+
+// Buttons
+$button-height: 48px;
+
+// Cards
+$card-width: 360px;
+$card-image-height: 176px;
+
+// Featured card
+$featured-card-stroke: 2px;
+$featured-badge-icon-size: 16px;
+
+// Forms
+$form-width: 430px;
+$input-width: 320px;
+$input-height: 48px;
+$textarea-height: 120px;
+
+// Responsive breakpoints
+$breakpoints: (
+  mobile: 768px,
+  desktop: 1200px,
+);

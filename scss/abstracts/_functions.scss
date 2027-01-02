@@ -1,0 +1,36 @@
+@use "sass:map";
+@use "variables" as v;
+
+// Checks and retrieves a value from a map
+@function -get-value($map, $key) {
+  @if not map.has-key($map, $key) {
+    @error "Unknown key: #{$key}";
+  }
+
+  @return map.get($map, $key);
+}
+
+// Colors
+@function color($name) {
+  @return -get-value(v.$colors, $name);
+}
+
+// Spacings
+@function spacing($size) {
+  @return -get-value(v.$spacing, $size);
+}
+
+// Border radius
+@function radius($size) {
+  @return -get-value(v.$br, $size);
+}
+
+// Shadows
+@function shadow($name) {
+  @return -get-value(v.$shadows, $name);
+}
+
+// Breakpoints
+@function breakpoint($device) {
+  @return -get-value(v.$breakpoints, $device);
+}

@@ -1,0 +1,91 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// About section
+.about {
+  padding-block: f.spacing("3xl");
+
+  background-color: f.color(background);
+
+  // Main layout
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+
+    gap: f.spacing(lg);
+  }
+
+  // About image
+  &__image {
+    width: 100%;
+    max-width: v.$hero-image-width;
+    height: v.$hero-image-height;
+
+    object-fit: cover;
+
+    border-radius: f.radius(xl);
+    box-shadow: f.shadow(glow);
+  }
+
+  // Text container
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: f.spacing(lg);
+
+    text-align: right;
+  }
+
+  // Section title
+  &__title {
+    @include m.typography(h1);
+
+    color: f.color(text-primary);
+  }
+
+  // Description
+  &__description {
+    max-width: 480px;
+
+    color: f.color(text-secondary);
+  }
+
+  // Tablet adaptation
+  @include m.respond-to(tablet) {
+    padding-block: f.spacing("2xl");
+
+    &__title {
+      @include m.typography(h2);
+    }
+
+    &__image {
+      height: auto;
+      aspect-ratio: 588 / 512;
+    }
+  }
+
+  // Mobile adaptation
+  @include m.respond-to(mobile) {
+    padding-block: f.spacing(xl);
+
+    &__content {
+      grid-template-columns: 1fr;
+    }
+
+    &__image {
+      display: none;
+    }
+
+    &__text {
+      gap: f.spacing(md);
+    }
+
+    &__title {
+      @include m.typography(h2);
+    }
+  }
+}

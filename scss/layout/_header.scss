@@ -1,0 +1,150 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Header
+.header {
+  display: flex;
+  align-items: center;
+
+  position: relative;
+
+  min-height: v.$header-height;
+
+  background-color: f.color(surface);
+  border-bottom: 1px solid f.color(text-primary);
+
+  // Header container
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: f.spacing(lg);
+  }
+
+  // Navigation
+  &__nav {
+    display: flex;
+    align-items: center;
+
+    gap: f.spacing(xl);
+
+    .button {
+      min-width: 95px;
+    }
+  }
+
+  // Navigation links
+  &__links {
+    display: flex;
+    align-items: center;
+
+    gap: f.spacing(xl);
+    list-style: none;
+
+    a {
+      color: f.color(text-secondary);
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: f.color(primary);
+      }
+    }
+
+    li:first-child a {
+      color: f.color(text-primary);
+    }
+  }
+
+  // Desktop navigation alignment
+  @include m.respond-to(desktop) {
+    &__content {
+      gap: 0;
+    }
+
+    &__nav {
+      flex: 1;
+      gap: 0;
+    }
+
+    &__links {
+      margin-inline: auto;
+    }
+  }
+
+  // Mobile menu button
+  &__toggle {
+    display: none;
+
+    width: 48px;
+    height: 48px;
+
+    background: transparent;
+    border: none;
+
+    color: f.color(text-primary);
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+  }
+
+  // Tablet and mobile adaptation
+  @media (width < f.breakpoint(desktop)) {
+    min-height: v.$header-mobile-height;
+
+    &__toggle {
+      @include m.flex-center;
+    }
+
+    &__nav {
+      display: none;
+
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 10;
+
+      flex-direction: column;
+
+      padding: f.spacing(lg);
+      gap: f.spacing(lg);
+
+      background-color: f.color(surface);
+      box-shadow: f.shadow(md);
+
+      &.is-open {
+        display: flex;
+      }
+    }
+
+    &__links {
+      flex-direction: column;
+      gap: f.spacing(md);
+    }
+  }
+}
+
+// Reusable logo
+.logo {
+  font-family: v.$font-family;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+
+  white-space: nowrap;
+
+  &__music {
+    color: f.color(accent);
+  }
+
+  &__beat {
+    color: f.color(primary);
+  }
+
+  @include m.respond-to(mobile) {
+    font-size: 24px;
+  }
+}

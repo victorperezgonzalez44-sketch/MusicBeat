@@ -1,0 +1,105 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Music genre card
+.card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: v.$card-width;
+
+  padding: f.spacing(lg);
+  gap: f.spacing(md);
+
+  background-color: f.color(surface);
+  border-radius: f.radius(lg);
+  box-shadow: f.shadow(md);
+
+  // Image container
+  &__media {
+    position: relative;
+    width: 100%;
+  }
+
+  // Card image
+  &__image {
+    width: 100%;
+    height: v.$card-image-height;
+
+    object-fit: cover;
+    border-radius: f.radius(md);
+  }
+
+  // Featured badge
+  &__badge {
+    @include m.typography(small);
+
+    position: absolute;
+    top: f.spacing(sm);
+    right: f.spacing(sm);
+
+    display: flex;
+    align-items: center;
+    gap: f.spacing(sm);
+
+    padding: f.spacing(sm);
+
+    background-color: f.color(accent);
+    color: f.color(background);
+
+    border-radius: f.radius(sm);
+  }
+
+  // Badge icon
+  &__badge-icon {
+    width: v.$featured-badge-icon-size;
+    height: v.$featured-badge-icon-size;
+  }
+
+  // Text content
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: f.spacing(md);
+  }
+
+  // Genre title
+  &__title {
+    @include m.typography(h3);
+
+    color: f.color(primary);
+    text-transform: uppercase;
+  }
+
+  // Genre subtitle
+  &__subtitle {
+    @include m.typography(body);
+
+    color: f.color(text-primary);
+  }
+
+  // Genre description
+  &__description {
+    @include m.typography(body);
+
+    font-weight: 600;
+    color: f.color(text-secondary);
+  }
+
+  // Discover button
+  &__button {
+    width: 100%;
+  }
+
+  // Featured variant
+  &--featured {
+    outline: v.$featured-card-stroke solid f.color(primary);
+    box-shadow: f.shadow(glow);
+
+    .card__title {
+      color: f.color(accent);
+    }
+  }
+}

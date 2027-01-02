@@ -1,0 +1,82 @@
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Contact section
+.contact {
+  padding-block: f.spacing("3xl");
+
+  background-color: f.color(background);
+
+  // Main layout
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+
+    gap: f.spacing(lg);
+  }
+
+  // Text container
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: f.spacing(lg);
+
+    .eyebrow {
+      @include m.typography(h2);
+
+      color: f.color(accent);
+      letter-spacing: normal;
+    }
+
+    p:not(.eyebrow) {
+      max-width: 480px;
+      color: f.color(text-secondary);
+    }
+  }
+
+  // Section title
+  &__title {
+    @include m.typography(h1);
+
+    color: f.color(text-primary);
+  }
+
+  // Form alignment
+  .form {
+    justify-self: center;
+  }
+
+  // Tablet adaptation
+  @include m.respond-to(tablet) {
+    padding-block: f.spacing("2xl");
+
+    &__title {
+      @include m.typography(h2);
+    }
+  }
+
+  // Mobile adaptation
+  @include m.respond-to(mobile) {
+    padding-block: f.spacing(xl);
+
+    &__content {
+      grid-template-columns: 1fr;
+      gap: f.spacing(xl);
+    }
+
+    &__text {
+      gap: f.spacing(md);
+
+      .eyebrow {
+        @include m.typography(h3);
+      }
+    }
+
+    &__title {
+      @include m.typography(h2);
+    }
+  }
+}

@@ -1,0 +1,56 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Global styles
+body {
+  background-color: f.color(background);
+  color: f.color(text-primary);
+  min-height: 100vh;
+}
+
+// Main container
+.container {
+  width: calc(100% - 2 * #{v.$desktop-padding});
+  max-width: v.$container-width;
+  margin-inline: auto;
+
+  @include m.respond-to(tablet) {
+    width: calc(100% - 2 * #{v.$tablet-padding});
+  }
+
+  @include m.respond-to(mobile) {
+    width: calc(100% - 2 * #{v.$mobile-padding});
+  }
+}
+
+// Keyboard accessibility
+:focus-visible {
+  outline: 2px solid f.color(primary);
+  outline-offset: 4px;
+}
+
+// Text colors
+.text-primary {
+  color: f.color(primary);
+}
+
+.text-secondary {
+  color: f.color(text-secondary);
+}
+
+.text-accent {
+  color: f.color(accent);
+}
+
+// Smooth navigation
+html {
+  scroll-behavior: smooth;
+}
+
+// Respect reduced motion preferences
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

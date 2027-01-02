@@ -1,0 +1,103 @@
+
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Hero section
+.hero {
+  display: flex;
+  align-items: center;
+
+  min-height: v.$hero-height;
+  padding-block: f.spacing("3xl");
+
+  background-color: f.color(background);
+
+  // Main layout
+  &__content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+
+    gap: f.spacing(lg);
+  }
+
+  // Text container
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: f.spacing(lg);
+  }
+
+  // Main heading
+  &__title {
+    color: f.color(text-primary);
+  }
+
+  &__highlight {
+    display: block;
+    color: f.color(primary);
+  }
+
+  // Description
+  &__description {
+    max-width: 480px;
+    color: f.color(text-secondary);
+  }
+
+  // Buttons
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: f.spacing(md);
+  }
+
+  // Hero image
+  &__image {
+    width: 100%;
+    max-width: v.$hero-image-width;
+    height: v.$hero-image-height;
+
+    object-fit: cover;
+
+    border-radius: f.radius(xl);
+    box-shadow: f.shadow(glow);
+  }
+
+  // Tablet adaptation
+  @include m.respond-to(tablet) {
+    min-height: auto;
+    padding-block: f.spacing("2xl");
+
+    &__title {
+      @include m.typography(h2);
+    }
+
+    &__image {
+      height: auto;
+      aspect-ratio: 588 / 512;
+    }
+  }
+
+  // Mobile adaptation
+  @include m.respond-to(mobile) {
+    min-height: auto;
+    padding-block: f.spacing(xl);
+
+    &__content {
+      grid-template-columns: 1fr;
+    }
+
+    &__text {
+      gap: f.spacing(md);
+    }
+
+    &__image {
+      display: none;
+    }
+  }
+}

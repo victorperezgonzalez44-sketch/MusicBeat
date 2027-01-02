@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover new music genres and find the sound that connects with you."
+    />
+
+    <title>MusicBeat | Feel your sound</title>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css" />
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header" id="home">
+      <div class="container header__content">
+        <a href="#home" class="logo">
+          <span class="logo__music">Music</span
+          ><span class="logo__beat">Beat</span>
+        </a>
+
+        <button
+          class="header__toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span aria-hidden="true">&#9776;</span>
+        </button>
+
+        <nav class="header__nav" id="main-nav" aria-label="Main navigation">
+          <ul class="header__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <a
+            href="https://open.spotify.com/"
+            class="button button--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Listen now
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__content">
+          <div class="hero__text">
+            <p class="eyebrow text-small">YOUR MUSIC. YOUR BEAT.</p>
+
+            <h1 class="hero__title" id="hero-title">
+              Feel the rhythm.
+              <span class="hero__highlight">Feel your sound.</span>
+            </h1>
+
+            <p class="hero__description">
+              Discover new genres, explore unique sounds and find the music that
+              connects with you. Your next favorite sound starts here.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#explore" class="button button--primary">
+                Explore music
+              </a>
+
+              <a href="#about" class="button button--alternative"> About us </a>
+            </div>
+          </div>
+
+          <img
+            class="hero__image"
+            src="assets/images/HeroImage.jpg"
+            alt="Headphones surrounded by purple lightning"
+          />
+        </div>
+      </section>
+
+      <!-- EXPLORE -->
+      <section class="genres" id="explore" aria-labelledby="genres-title">
+        <div class="container">
+          <div class="genres__intro">
+            <p class="eyebrow text-small">DISCOVER YOUR SOUND</p>
+
+            <h2 id="genres-title">Explore music genres</h2>
+
+            <p>
+              Every genre has a story. Find the one that resonates with you.
+            </p>
+          </div>
+
+          <div class="genres__grid">
+            <!-- Rock -->
+            <article class="card card--featured">
+              <div class="card__media">
+                <img
+                  class="card__image"
+                  src="assets/images/Rock.jpg"
+                  alt="Rock music"
+                  loading="lazy"
+                />
+
+                <span class="card__badge">
+                  <img
+                    class="card__badge-icon"
+                    src="assets/icons/Star.png"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Featured
+                </span>
+              </div>
+
+              <div class="card__content">
+                <h3 class="card__title">ROCK</h3>
+
+                <p class="card__subtitle">Energy &amp; attitude</p>
+
+                <p class="card__description">
+                  Discover powerful guitars and unforgettable riffs.
+                </p>
+              </div>
+
+              <button
+                class="button button--primary card__button"
+                type="button"
+                aria-label="Discover rock"
+              >
+                Discover
+              </button>
+            </article>
+
+            <!-- Pop -->
+            <article class="card">
+              <img
+                class="card__image"
+                src="assets/images/pop.jpg"
+                alt="Pop music"
+                loading="lazy"
+              />
+
+              <div class="card__content">
+                <h3 class="card__title">POP</h3>
+
+                <p class="card__subtitle">Catchy &amp; vibrant</p>
+
+                <p class="card__description">
+                  Enjoy infectious melodies, catchy choruses and feel-good
+                  rhythms.
+                </p>
+              </div>
+
+              <button
+                class="button button--primary card__button"
+                type="button"
+                aria-label="Discover pop"
+              >
+                Discover
+              </button>
+            </article>
+
+            <!-- Electronic -->
+            <article class="card">
+              <img
+                class="card__image"
+                src="assets/images/electronic.jpg"
+                alt="Electronic music"
+                loading="lazy"
+              />
+
+              <div class="card__content">
+                <h3 class="card__title">ELECTRONIC</h3>
+
+                <p class="card__subtitle">Beyond the beat</p>
+
+                <p class="card__description">
+                  Explore immersive soundscapes, synthesizers and electronic
+                  rhythms.
+                </p>
+              </div>
+
+              <button
+                class="button button--primary card__button"
+                type="button"
+                aria-label="Discover electronic music"
+              >
+                Discover
+              </button>
+            </article>
+
+            <!-- Hip Hop -->
+            <article class="card">
+              <img
+                class="card__image"
+                src="assets/images/HipHop.jpg"
+                alt="Hip hop music"
+                loading="lazy"
+              />
+
+              <div class="card__content">
+                <h3 class="card__title">HIP HOP</h3>
+
+                <p class="card__subtitle">Rhythm &amp; expression</p>
+
+                <p class="card__description">
+                  Discover powerful lyrics, creative beats and authentic urban
+                  culture.
+                </p>
+              </div>
+
+              <button
+                class="button button--primary card__button"
+                type="button"
+                aria-label="Discover hip hop"
+              >
+                Discover
+              </button>
+            </article>
+
+            <!-- Jazz -->
+            <article class="card card--featured">
+              <div class="card__media">
+                <img
+                  class="card__image"
+                  src="assets/images/jazz.jpg"
+                  alt="Jazz music"
+                  loading="lazy"
+                />
+
+                <span class="card__badge">
+                  <img
+                    class="card__badge-icon"
+                    src="assets/icons/Star.png"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  Featured
+                </span>
+              </div>
+
+              <div class="card__content">
+                <h3 class="card__title">JAZZ</h3>
+
+                <p class="card__subtitle">Freedom &amp; soul</p>
+
+                <p class="card__description">
+                  Experience expressive melodies, improvisation and timeless
+                  grooves.
+                </p>
+              </div>
+
+              <button
+                class="button button--primary card__button"
+                type="button"
+                aria-label="Discover jazz"
+              >
+                Discover
+              </button>
+            </article>
+
+            <!-- Indie -->
+            <article class="card">
+              <img
+                class="card__image"
+                src="assets/images/indie.jpg"
+                alt="Indie music"
+                loading="lazy"
+              />
+
+              <div class="card__content">
+                <h3 class="card__title">INDIE</h3>
+
+                <p class="card__subtitle">Authentic &amp; unique</p>
+
+                <p class="card__description">
+                  Discover independent voices, and alternative original music.
+                </p>
+              </div>
+
+              <button
+                class="button button--primary card__button"
+                type="button"
+                aria-label="Discover indie music"
+                disabled
+              >
+                Discover
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container about__content">
+          <img
+            class="about__image"
+            src="assets/images/AboutImage.jpg"
+            alt="Crowd enjoying a live concert"
+            loading="lazy"
+          />
+
+          <div class="about__text">
+            <p class="eyebrow text-small">MORE THAN MUSIC</p>
+
+            <h2 class="about__title" id="about-title">Music connects us.</h2>
+
+            <p class="about__description">
+              At MusicBeat, we believe music is more than just sound. It's a way
+              to express ourselves, connect with others and discover new
+              emotions.
+            </p>
+
+            <p class="about__description">
+              Our mission is to help you explore different genres and find the
+              music that truly resonates with you.
+            </p>
+
+            <a href="#contact" class="button button--primary"> Get in touch </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="container contact__content">
+          <div class="contact__text">
+            <p class="eyebrow text-small">LET'S CONNECT</p>
+
+            <h2 class="contact__title" id="contact-title">Get in touch</h2>
+
+            <p>
+              Have a question or a music suggestion? We'd love to hear from you.
+            </p>
+
+            <p>
+              Share your ideas, tell us about your favorite artists and help us
+              make MusicBeat even better.
+            </p>
+          </div>
+
+          <form class="form" id="contact-form">
+            <div class="form__intro">
+              <h3 class="form__title">Contact us</h3>
+
+              <p>Do you have any music suggestions?</p>
+            </div>
+
+            <div class="form__fields">
+              <div class="field">
+                <label class="field__label" for="name">Name</label>
+
+                <div class="field__control">
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    aria-describedby="name-helper"
+                    required
+                  />
+
+                  <span class="field__icon" aria-hidden="true"></span>
+                </div>
+
+                <p
+                  class="field__helper"
+                  id="name-helper"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="email">Email</label>
+
+                <div class="field__control">
+                  <input
+                    class="field__input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@example.com"
+                    autocomplete="email"
+                    aria-describedby="email-helper"
+                    required
+                  />
+
+                  <span class="field__icon" aria-hidden="true"></span>
+                </div>
+
+                <p
+                  class="field__helper"
+                  id="email-helper"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="message">Message</label>
+
+                <div class="field__control">
+                  <textarea
+                    class="field__input field__input--textarea"
+                    id="message"
+                    name="message"
+                    placeholder="Write your message..."
+                    aria-describedby="message-helper"
+                    required
+                  ></textarea>
+
+                  <span class="field__icon" aria-hidden="true"></span>
+                </div>
+
+                <p
+                  class="field__helper"
+                  id="message-helper"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button class="button button--primary" type="submit">
+                Submit
+              </button>
+            </div>
+            <p class="form__status text-small" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__content">
+        <div class="footer__main">
+          <div class="footer__brand">
+            <a href="#home" class="logo">
+              <span class="logo__music">Music</span
+              ><span class="logo__beat">Beat</span>
+            </a>
+
+            <p>Feel the rhythm. Feel your sound.</p>
+
+            <p class="footer__description">
+              Discover a world of music and find the sound that connects with
+              you.
+            </p>
+          </div>
+
+          <div class="footer__navigation">
+            <h2 class="footer__title">Quick Links</h2>
+
+            <nav aria-label="Footer navigation">
+              <ul class="footer__links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#explore">Explore</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="footer__social">
+            <h2 class="footer__title">Follow us</h2>
+
+            <div class="footer__icons">
+              <a href="https://www.youtube.com/" aria-label="YouTube">
+                <img src="assets/icons/YoutubeLogo.png" alt="" />
+              </a>
+
+              <a href="https://www.instagram.com/" aria-label="Instagram">
+                <img src="assets/icons/InstagramLogo.png" alt="" />
+              </a>
+
+              <a href="https://www.spotify.com/" aria-label="Spotify">
+                <img src="assets/icons/SpotifyLogo.png" alt="" />
+              </a>
+            </div>
+
+            <p>Stay connected to the beat.</p>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <small>&copy; 2027 MusicBeat. All rights reserved.</small>
+
+          <div class="footer__legal text-small">
+            <span>Privacy Policy</span>
+            <span>Terms of Use</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

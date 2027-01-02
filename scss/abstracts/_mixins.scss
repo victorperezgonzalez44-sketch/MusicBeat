@@ -1,0 +1,60 @@
+@use "sass:map";
+@use "variables" as v;
+@use "functions" as f;
+
+// Typography
+@mixin typography($style) {
+  @if not map.has-key(v.$typography, $style) {
+    @error "Unknown typography style: #{$style}";
+  }
+
+  $properties: map.get(v.$typography, $style);
+
+  font-family: v.$font-family;
+  font-size: map.get($properties, size);
+  font-weight: map.get($properties, weight);
+  line-height: map.get($properties, line-height);
+}
+
+// Responsive
+@mixin respond-to($device) {
+  $mobile: f.breakpoint(mobile);
+  $desktop: f.breakpoint(desktop);
+
+  @if $device == mobile {
+    @media (width < $mobile) {
+      @content;
+    }
+  } @else if $device == tablet {
+    @media ($mobile <= width < $desktop) {
+      @content;
+    }
+  } @else if $device == desktop {
+    @media (width >= $desktop) {
+      @content;
+    }
+  } @else {
+    @error "Unknown device: #{$device}";
+  }
+}
+
+// Flexbox centering
+@mixin flex-center($display: flex) {
+  display: $display;
+  align-items: center;
+  justify-content: center;
+}
+
+// Common button styles
+@mixin button-base {
+  @include flex-center(inline-flex);
+  @include typography(button);
+
+  min-height: v.$button-height;
+  padding: 12px;
+  gap: f.spacing(sm);
+  border: none;
+  border-radius: f.radius(md);
+  text-decoration: none;
+  cursor: pointer;
+}

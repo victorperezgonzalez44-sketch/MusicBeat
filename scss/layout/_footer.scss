@@ -1,0 +1,162 @@
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Footer
+.footer {
+  padding-block: f.spacing("2xl");
+
+  background-color: f.color(surface);
+  border-top: 1px solid f.color(text-primary);
+
+  // Main container
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: f.spacing(xl);
+  }
+
+  // Footer columns
+  &__main {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 5fr)
+      minmax(0, 3fr)
+      minmax(0, 2fr);
+
+    align-items: start;
+    gap: f.spacing(xl);
+  }
+
+  // Brand information
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: f.spacing(md);
+  }
+
+  &__description {
+    max-width: 320px;
+
+    color: f.color(text-secondary);
+  }
+
+  // Navigation and social sections
+  &__navigation,
+  &__social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: f.spacing(md);
+  }
+
+  // Section headings
+  &__title {
+    @include m.typography(h3);
+
+    color: f.color(text-primary);
+  }
+
+  // Quick links
+  &__links {
+    display: flex;
+    flex-direction: column;
+
+    gap: f.spacing(sm);
+    list-style: none;
+
+    a {
+      color: f.color(text-secondary);
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: f.color(primary);
+      }
+    }
+  }
+
+  // Social media
+  &__social {
+    p {
+      color: f.color(text-secondary);
+    }
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+
+    gap: f.spacing(md);
+
+    a {
+      @include m.flex-center;
+
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+
+    img {
+      width: 24px;
+      height: 24px;
+
+      object-fit: contain;
+    }
+  }
+
+  // Copyright and legal information
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: f.spacing(md);
+    padding-top: f.spacing(xl);
+
+    border-top: 1px solid f.color(text-secondary);
+    color: f.color(text-secondary);
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: f.spacing(lg);
+  }
+
+  // Tablet adaptation
+  @include m.respond-to(tablet) {
+    &__main {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: f.spacing(lg);
+    }
+  }
+
+  // Mobile adaptation
+  @include m.respond-to(mobile) {
+    padding-block: f.spacing(xl);
+
+    &__main {
+      grid-template-columns: 1fr;
+    }
+
+    &__links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: f.spacing(md);
+    }
+
+    &__bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    &__legal {
+      justify-content: center;
+    }
+  }
+}

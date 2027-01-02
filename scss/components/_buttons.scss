@@ -1,0 +1,39 @@
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Buttons
+.button {
+  @include m.button-base;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  // Primary variant
+  &--primary {
+    background-color: f.color(primary);
+    color: f.color(background);
+
+    &:hover {
+      background-color: f.color(accent);
+    }
+  }
+
+  // Alternative variant
+  &--alternative {
+    background-color: f.color(background);
+    color: f.color(primary);
+
+    &:hover {
+      background-color: f.color(surface);
+      color: f.color(accent);
+    }
+  }
+
+  // Disabled state
+  &:disabled {
+    background-color: f.color(surface);
+    color: f.color(text-secondary);
+    cursor: not-allowed;
+  }
+}

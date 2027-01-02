@@ -1,0 +1,243 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
+@use "../abstracts/mixins" as m;
+
+// Contact form
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: v.$form-width;
+
+  padding: f.spacing("2xl");
+  gap: f.spacing(lg);
+
+  background-color: f.color(surface);
+  border-radius: f.radius(lg);
+  box-shadow: f.shadow(md);
+
+  // Form introduction
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: f.spacing(sm);
+
+    width: 100%;
+    max-width: v.$input-width;
+
+    p {
+      color: f.color(text-secondary);
+    }
+  }
+
+  &__title {
+    @include m.typography(h2);
+
+    color: f.color(text-primary);
+  }
+
+  // Fields container
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: f.spacing(md);
+
+    width: 100%;
+    max-width: v.$input-width;
+  }
+
+  // Submit button container
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+    max-width: v.$input-width;
+  }
+
+  // Mobile adaptation
+  @include m.respond-to(mobile) {
+    padding: f.spacing(lg);
+  }
+}
+
+// Form field
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: f.spacing(sm);
+
+  width: 100%;
+
+  // Label
+  &__label {
+    @include m.typography(body);
+
+    color: f.color(text-primary);
+  }
+
+  // Input
+  &__input {
+    @include m.typography(body);
+
+    width: 100%;
+    height: v.$input-height;
+    padding: 12px f.spacing(md);
+
+    background-color: f.color(surface);
+    color: f.color(text-primary);
+
+    border: 1px solid f.color(text-secondary);
+    border-radius: f.radius(sm);
+
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: f.color(text-secondary);
+      opacity: 1;
+    }
+
+    // Focus state
+    &:focus {
+      border-color: f.color(primary);
+      box-shadow: inset 0 0 0 1px f.color(primary);
+    }
+
+    // Textarea modifier
+    &--textarea {
+      height: auto;
+      min-height: v.$textarea-height;
+      resize: vertical;
+    }
+    
+    // Browser autofill
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px f.color(surface) inset;
+      -webkit-text-fill-color: f.color(text-primary);
+      caret-color: f.color(text-primary);
+    }
+  }
+
+  // Validation message
+  &__helper {
+    @include m.typography(small);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // Error state
+  &--error {
+    .field__input {
+      border-color: f.color(error);
+    }
+
+    .field__helper {
+      color: f.color(error);
+    }
+  }
+
+  // Warning state
+  &--warning {
+    .field__input {
+      border-color: f.color(warning);
+    }
+
+    .field__helper {
+      color: f.color(warning);
+    }
+  }
+
+  // Success state
+  &--success {
+    .field__input {
+      border-color: f.color(success);
+    }
+
+    .field__helper {
+      color: f.color(success);
+    }
+  }
+}
+
+// Validation icons
+.field {
+  &__control {
+    position: relative;
+    width: 100%;
+  }
+
+  &__icon {
+    display: none;
+
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    pointer-events: none;
+  }
+
+  &--error,
+  &--warning,
+  &--success {
+    .field__input {
+      padding-right: 48px;
+    }
+
+    .field__icon {
+      @include m.flex-center;
+    }
+  }
+
+  &--error {
+    .field__icon {
+      color: f.color(error);
+
+      &::before {
+        content: "×";
+      }
+    }
+  }
+
+  &--warning {
+    .field__icon {
+      color: f.color(warning);
+
+      &::before {
+        content: "!";
+      }
+    }
+  }
+
+  &--success {
+    .field__icon {
+      color: f.color(success);
+
+      &::before {
+        content: "✓";
+      }
+    }
+  }
+}
+
+// Form validation confirmation
+.form__status {
+  color: f.color(success);
+  text-align: center;
+
+  &:empty {
+    display: none;
+  }
+}

@@ -1,0 +1,47 @@
+@use "../abstracts/mixins" as m;
+@use "../abstracts/functions" as f;
+
+// Default typography
+body {
+  @include m.typography(body);
+}
+
+// Headings
+h1 {
+  @include m.typography(h1);
+}
+
+h2 {
+  @include m.typography(h2);
+}
+
+h3 {
+  @include m.typography(h3);
+}
+
+// Small text
+small,
+.text-small {
+  @include m.typography(small);
+}
+
+// Mobile typography
+@include m.respond-to(mobile) {
+  h1 {
+    @include m.typography(h2);
+  }
+
+  h2 {
+    @include m.typography(h3);
+  }
+}
+
+
+// Section eyebrow
+.eyebrow {
+  @include m.typography(small);
+
+  color: f.color(primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
